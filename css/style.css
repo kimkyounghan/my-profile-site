@@ -1,0 +1,158 @@
+/*
+ * Tailwind 유틸리티로 처리하기 번거로운 스타일만 모아 둡니다.
+ * 이 파일의 규칙은 Tailwind 유틸리티보다 우선하므로 전용 클래스·ID에만 적용합니다.
+ */
+
+html {
+  /* 고정 상단 메뉴에 제목이 가리지 않도록 헤더 높이만큼 여백을 둡니다. */
+  scroll-padding-top: 4rem;
+}
+
+/* PC 폭에서는 헤더가 더 높습니다. (index.html의 h-16, md:h-20과 맞춥니다.) */
+@media (min-width: 48rem) {
+  html {
+    scroll-padding-top: 5rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-brand-400);
+  outline-offset: 3px;
+}
+
+/* 상단 메뉴: 첫 화면에서는 배경이 비치고, 스크롤하거나 메뉴를 열면 진해집니다. */
+.site-header {
+  background-color: color-mix(in srgb, var(--color-indigo-deep) 55%, transparent);
+  backdrop-filter: blur(8px);
+  transition: background-color 0.2s, box-shadow 0.2s;
+}
+
+.site-header.is-scrolled,
+.site-header:has(#mobile-menu:not([hidden])) {
+  background-color: var(--color-night);
+  box-shadow: 0 6px 24px rgb(10 5 45 / 0.25);
+}
+
+/* 현재 보고 있는 영역의 메뉴 */
+.nav-link[aria-current="true"] {
+  background-color: rgb(255 255 255 / 0.16);
+  color: #fff;
+}
+
+/* 모바일 메뉴 버튼 아이콘 */
+#menu-button .icon-close,
+#menu-button[aria-expanded="true"] .icon-open {
+  display: none;
+}
+
+#menu-button[aria-expanded="true"] .icon-close {
+  display: block;
+}
+
+/* 첫 화면 배경: 남색에서 연보라로 번지는 그라데이션 */
+.hero {
+  background:
+    radial-gradient(circle at 86% 30%, rgb(226 150 232 / 0.7), transparent 42%),
+    radial-gradient(circle at 62% 85%, rgb(146 68 196 / 0.55), transparent 48%),
+    linear-gradient(105deg, #07066a 0%, var(--color-indigo-deep) 30%, #54229f 66%, var(--color-orchid) 100%);
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  right: -12rem;
+  bottom: -18rem;
+  width: 46rem;
+  height: 46rem;
+  border: 5rem solid rgb(255 255 255 / 0.05);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+/* 프로필 이미지 둘레의 점선 원 */
+.hero-orbit {
+  border: 1px dashed rgb(255 255 255 / 0.4);
+}
+
+/* 경력 카드의 옅은 빗금 */
+.card-pattern {
+  background-image: repeating-linear-gradient(135deg, rgb(113 68 216 / 0.035) 0 1px, transparent 1px 8px);
+}
+
+/* 프로젝트 카드 그림 영역의 점무늬 */
+.thumb-pattern::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgb(255 255 255 / 0.18) 1px, transparent 1.5px);
+  background-size: 14px 14px;
+  mask-image: linear-gradient(135deg, black, transparent 65%);
+}
+
+/* 제목 아래 장식선 */
+.title-line {
+  display: block;
+  position: relative;
+  width: 4rem;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--color-brand-200);
+}
+
+.title-line::after {
+  content: "";
+  position: absolute;
+  top: -3px;
+  left: 1.5rem;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--color-brand-600);
+}
+
+/* 어두운 보라색 영역 */
+.band {
+  background:
+    radial-gradient(circle at 15% 20%, rgb(113 68 216 / 0.35), transparent 40%),
+    radial-gradient(circle at 85% 90%, rgb(184 111 214 / 0.22), transparent 42%),
+    var(--color-night);
+}
+
+/* 연락처 배너 */
+.banner {
+  background:
+    radial-gradient(rgb(255 255 255 / 0.14) 1px, transparent 1.5px) 0 0 / 16px 16px,
+    linear-gradient(110deg, var(--color-brand-700), var(--color-brand-600) 55%, #8f55d8);
+}
+
+/* 하단 */
+.footer {
+  background:
+    radial-gradient(circle at 55% 40%, rgb(113 68 216 / 0.22), transparent 38%),
+    var(--color-night);
+}
+
+/* 스크롤 등장 효과: main.js가 실행될 때만 클래스가 붙습니다. */
+.reveal {
+  opacity: 0;
+  translate: 0 1.25rem;
+  transition: opacity 0.6s ease, translate 0.6s ease;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  translate: 0 0;
+}
+
+@media print {
+  .reveal {
+    opacity: 1;
+    translate: 0 0;
+  }
+}

@@ -1,0 +1,101 @@
+/*
+ * Tailwind 유틸리티로 처리하기 번거로운 스타일만 모아 둡니다.
+ * 이 파일의 규칙은 Tailwind 유틸리티보다 우선하므로 전용 클래스·ID에만 적용합니다.
+ */
+
+html {
+  /* 고정 상단 메뉴에 제목이 가리지 않도록 헤더 높이만큼 여백을 둡니다. */
+  scroll-padding-top: 4rem;
+}
+
+/* PC 폭에서는 헤더가 더 높습니다. (index.html의 h-16, md:h-20과 맞춥니다.) */
+@media (min-width: 48rem) {
+  html {
+    scroll-padding-top: 5rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-brand-400);
+  outline-offset: 3px;
+}
+
+/* 상단 메뉴: 스크롤하면 경계선과 그림자 표시 */
+.site-header {
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.site-header.is-scrolled {
+  border-color: #e2e8f0;
+  box-shadow: 0 4px 20px rgb(15 23 42 / 0.05);
+}
+
+/* 현재 보고 있는 영역의 메뉴 */
+.nav-link[aria-current="true"] {
+  background-color: var(--color-brand-50);
+  color: var(--color-brand-700);
+}
+
+/* 모바일 메뉴 버튼 아이콘 */
+#menu-button .icon-close,
+#menu-button[aria-expanded="true"] .icon-open {
+  display: none;
+}
+
+#menu-button[aria-expanded="true"] .icon-close {
+  display: block;
+}
+
+/* 첫 화면 배경: 옅은 격자와 포인트 색 빛 */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgb(15 23 42 / 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(15 23 42 / 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse at 50% 20%, black 20%, transparent 75%);
+  pointer-events: none;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  top: -12rem;
+  right: -10rem;
+  width: 36rem;
+  height: 36rem;
+  background: radial-gradient(circle, color-mix(in srgb, var(--color-brand-600) 14%, transparent), transparent 65%);
+  pointer-events: none;
+}
+
+/* 연락처 카드 배경 */
+.contact-card {
+  background-image: radial-gradient(circle at 50% 0%, color-mix(in srgb, var(--color-brand-600) 45%, transparent), transparent 60%);
+}
+
+/* 스크롤 등장 효과: main.js가 실행될 때만 클래스가 붙습니다. */
+.reveal {
+  opacity: 0;
+  translate: 0 1.25rem;
+  transition: opacity 0.6s ease, translate 0.6s ease;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  translate: 0 0;
+}
+
+@media print {
+  .reveal {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
