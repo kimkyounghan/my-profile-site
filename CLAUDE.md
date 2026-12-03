@@ -14,7 +14,7 @@ python3 -m http.server 8000   # http://localhost:8000
 
 - 변경 사항은 브라우저에서 직접 확인합니다. Tailwind와 Pretendard 글꼴을 CDN에서 받으므로 네트워크가 필요합니다.
 - GitHub Pages가 `main` 브랜치 루트를 그대로 배포합니다(https://kimkyounghan.github.io/my-profile-site/). `main`에 push하면 곧바로 공개됩니다.
-- Pages의 기본(Jekyll) 빌드를 쓰므로 `_`로 시작하는 `_backup/`은 배포되지 않지만, 루트의 `.md` 파일은 외부에서 열립니다.
+- Pages의 기본(Jekyll) 빌드를 쓰므로 `_`로 시작하는 `_backup/`은 배포되지 않습니다. 루트의 `.md` 파일은 `_config.yml`의 `exclude`에 넣지 않으면 외부에서 열립니다.
 
 ## 구조
 
